@@ -1,0 +1,10632 @@
+{
+ "schemaVersion": "1.18.0",
+ "name": "ArcaneImprint",
+ "units": {
+  "length": "m (1 = 1 block)",
+  "time": "s",
+  "angle": "rad",
+  "angularVelocity": "rad/s",
+  "color": "sRGB 0..1",
+  "tint": "linear HDR multiplier"
+ },
+ "coordinateSystem": {
+  "handedness": "left",
+  "up": "+Y",
+  "forward": "+Z",
+  "eulerOrder": "Z, then X, then Y"
+ },
+ "simulation": {
+  "fixedTimeStep": 0.008333333333333333,
+  "gravity": 9.81
+ },
+ "post": {
+  "bloom": {
+   "threshold": 0.95,
+   "thresholdSpace": "gamma",
+   "softKnee": 0.5,
+   "intensity": 1.25,
+   "scatter": 0.65,
+   "tint": [
+    1,
+    0.94,
+    0.82
+   ]
+  },
+  "tonemapping": "neutral"
+ },
+ "materials": {
+  "flow": {
+   "texture": "textures/T_ImprintFlow_Sheet.png",
+   "blend": "additive",
+   "tint": [
+    2.2,
+    1.9,
+    1.4
+   ],
+   "depthWrite": false
+  },
+  "imprint": {
+   "texture": "textures/T_Imprint.png",
+   "blend": "additive",
+   "tint": [
+    1.55,
+    1.35,
+    1
+   ],
+   "depthWrite": false
+  },
+  "sheen": {
+   "texture": "textures/T_ImprintSheen_Sheet.png",
+   "blend": "additive",
+   "tint": [
+    1.8,
+    1.6,
+    1.2
+   ],
+   "depthWrite": false
+  },
+  "fade": {
+   "texture": "textures/T_ImprintFade_Sheet.png",
+   "blend": "additive",
+   "tint": [
+    2,
+    1.7,
+    1.2
+   ],
+   "depthWrite": false
+  },
+  "star": {
+   "texture": "textures/T_GoldStar.png",
+   "blend": "additive",
+   "tint": [
+    2.6,
+    2.3,
+    1.7
+   ],
+   "depthWrite": false
+  },
+  "glow": {
+   "texture": "textures/T_Glow.png",
+   "blend": "additive",
+   "tint": [
+    1.4,
+    0.95,
+    0.4
+   ],
+   "depthWrite": false
+  },
+  "mote": {
+   "texture": "textures/T_GoldMote.png",
+   "blend": "additive",
+   "tint": [
+    2.2,
+    1.9,
+    1.3
+   ],
+   "depthWrite": false
+  },
+  "spark": {
+   "texture": "textures/T_GoldSpark.png",
+   "blend": "additive",
+   "tint": [
+    2.6,
+    2.2,
+    1.5
+   ],
+   "depthWrite": false
+  },
+  "wave": {
+   "texture": "textures/T_SquareWave.png",
+   "blend": "additive",
+   "tint": [
+    2,
+    1.7,
+    1.1
+   ],
+   "depthWrite": false
+  },
+  "grid": {
+   "texture": "textures/T_Grid3_Sheet.png",
+   "blend": "additive",
+   "tint": [
+    2.2,
+    1.85,
+    1.2
+   ],
+   "depthWrite": false
+  },
+  "cell": {
+   "texture": "textures/T_CellGlow.png",
+   "blend": "additive",
+   "tint": [
+    1.3,
+    1.1,
+    0.7
+   ],
+   "depthWrite": false
+  },
+  "dust": {
+   "texture": "textures/T_StoneDust_Sheet.png",
+   "blend": "alpha",
+   "tint": [
+    1,
+    1,
+    1
+   ],
+   "depthWrite": false
+  },
+  "chipA": {
+   "texture": "textures/T_StoneChipA.png",
+   "blend": "alpha",
+   "tint": [
+    1,
+    1,
+    1
+   ],
+   "depthWrite": false
+  },
+  "chipB": {
+   "texture": "textures/T_StoneChipB.png",
+   "blend": "alpha",
+   "tint": [
+    1,
+    1,
+    1
+   ],
+   "depthWrite": false
+  }
+ },
+ "meshes": {
+  "quad": {
+   "vertices": [
+    [
+     -0.5,
+     0,
+     -0.5
+    ],
+    [
+     0.5,
+     0,
+     -0.5
+    ],
+    [
+     0.5,
+     0,
+     0.5
+    ],
+    [
+     -0.5,
+     0,
+     0.5
+    ]
+   ],
+   "uvs": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "triangles": [
+    0,
+    1,
+    2,
+    0,
+    2,
+    3
+   ],
+   "doubleSided": true
+  }
+ },
+ "models": {},
+ "features": {
+  "catalog": {
+   "billboard": {
+    "visualImpact": "high",
+    "description": "camera-facing quads"
+   },
+   "stretchedBillboard": {
+    "visualImpact": "medium",
+    "description": "quads stretched along velocity (streaks, sparks, flame tongues)"
+   },
+   "meshParticle": {
+    "visualImpact": "high",
+    "description": "each particle is a ribbon mesh (swirls, arcs, rings); defines the silhouette of strokes"
+   },
+   "flipbook": {
+    "visualImpact": "high",
+    "description": "texture sheet animation over lifetime (cel flame/smoke/stroke wipes)"
+   },
+   "additiveBlend": {
+    "visualImpact": "high",
+    "description": "additive blending for glows and strokes"
+   },
+   "alphaBlend": {
+    "visualImpact": "high",
+    "description": "straight alpha blending for cel flames, smoke, ink"
+   },
+   "hdrTint": {
+    "visualImpact": "medium",
+    "description": "material tint above 1.0; only visible as extra glow when bloom exists"
+   },
+   "bloom": {
+    "visualImpact": "high",
+    "description": "post bloom on HDR values; the anime glow look depends on it"
+   },
+   "tonemapNeutral": {
+    "visualImpact": "low",
+    "description": "Neutral tonemapping of the HDR image"
+   },
+   "worldSpace": {
+    "visualImpact": "medium",
+    "description": "particles stay where spawned while the emitter moves (trails)"
+   },
+   "rateOverDistance": {
+    "visualImpact": "medium",
+    "description": "emission proportional to emitter travel distance"
+   },
+   "rotation3D": {
+    "visualImpact": "medium",
+    "description": "per-particle 3D start rotation (mesh particles)"
+   },
+   "rotationOverLifetime": {
+    "visualImpact": "medium",
+    "description": "spinning particles (mesh spin is the swirl motion)"
+   },
+   "orbitalVelocity": {
+    "visualImpact": "high",
+    "description": "positions orbit the layer Y axis (vortex motion)"
+   },
+   "radialVelocity": {
+    "visualImpact": "low",
+    "description": "positions pushed away from the layer origin"
+   },
+   "linearVelocity": {
+    "visualImpact": "low",
+    "description": "velocity over lifetime (rising smoke/flames)"
+   },
+   "gravity": {
+    "visualImpact": "low",
+    "description": "gravity modifier"
+   },
+   "drag": {
+    "visualImpact": "low",
+    "description": "velocity damping"
+   },
+   "noise": {
+    "visualImpact": "low",
+    "description": "turbulent flutter of embers/sparkles (SCHEMA §4.3 function)"
+   },
+   "trails": {
+    "visualImpact": "medium",
+    "description": "per-particle ribbon trails"
+   },
+   "attachedFollow": {
+    "visualImpact": "high",
+    "description": "role \"attached\": the system transform follows a moving entity every frame (buffs/auras, SCHEMA §5)"
+   },
+   "linkTarget": {
+    "visualImpact": "high",
+    "description": "role \"link\": the system frame spans source → target (two runtime points, every frame) and exposes linkLength (SCHEMA §5)"
+   },
+   "pathFollow": {
+    "visualImpact": "high",
+    "description": "particle position follows a curved path from its spawn point to the link target over its lifetime (SCHEMA §4.8)"
+   },
+   "salvoSequence": {
+    "visualImpact": "high",
+    "description": "top-level salvo: N projectile instances fired one by one from caster-relative slots at fireStart + k·fireInterval (runtime inputs), each stopping its idle systems (SCHEMA §5.2)"
+   },
+   "instanceScale": {
+    "visualImpact": "medium",
+    "description": "whole cast scaled uniformly by clamp(input / reference, min, max) from a runtime input: targetHeight or (1.11.0) areaRadius; (1.15.0) only the systems in scale.systems when that list is given (SCHEMA §5.3)"
+   },
+   "phasedSequence": {
+    "visualImpact": "high",
+    "description": "systems with phase begin/sustain/end played on the sequence timeline with a runtime hold duration (SCHEMA §5.1)"
+   },
+   "depthWrite": {
+    "visualImpact": "high",
+    "description": "material writes depth (opaque alpha-blended solid mesh, e.g. a 3D rock): its own faces and later-drawn particles are depth-tested against it (SCHEMA §2 Material, 1.8.0)"
+   },
+   "flipbookCycles": {
+    "visualImpact": "medium",
+    "description": "flipbook.cycles > 1: the sheet loops several times per lifetime (flickering flames on long-lived particles, SCHEMA §4.5, 1.9.0)"
+   },
+   "stopTail": {
+    "visualImpact": "medium",
+    "description": "onStop.mode \"jumpToTail\": when the system stops emitting, live particles skip ahead so only `tail` s of life remain (they play their fade/break-up end at once, SCHEMA §4.9, 1.9.0)"
+   },
+   "modelParticle": {
+    "visualImpact": "high",
+    "description": "render.type \"model\": each particle is an animated 3D model (glTF binary, rigid node hierarchy, node TRS clips, vertex colors; 1.13.0: embedded baseColor textures, toon ramp, outline) shaded by models[].shading (SCHEMA §4.10)"
+   },
+   "widthScale": {
+    "visualImpact": "high",
+    "description": "top-level width: the listed systems are stretched along their right axis by clamp(effectWidth / reference, min, max) from a runtime input; listed layers scale their emission counts by the same factor (SCHEMA §5.4, 1.12.0)"
+   },
+   "triggeredEnd": {
+    "visualImpact": "high",
+    "description": "external trigger signal ends the phased sequence early with its own end branch (e.g. trap explosion) instead of the quiet expire end (SCHEMA §5.1, 1.7.0)"
+   }
+  },
+  "required": [
+   "additiveBlend",
+   "alphaBlend",
+   "attachedFollow",
+   "billboard",
+   "bloom",
+   "drag",
+   "flipbook",
+   "gravity",
+   "hdrTint",
+   "linearVelocity",
+   "meshParticle",
+   "noise",
+   "phasedSequence",
+   "rotation3D",
+   "rotationOverLifetime",
+   "stopTail",
+   "stretchedBillboard",
+   "tonemapNeutral",
+   "worldSpace"
+  ],
+  "byLayer": {
+   "arcane_imprint_begin/B01_FingerStar": [
+    "additiveBlend",
+    "billboard",
+    "hdrTint"
+   ],
+   "arcane_imprint_begin/B02_FingerGlow": [
+    "additiveBlend",
+    "billboard",
+    "hdrTint"
+   ],
+   "arcane_imprint_begin/B03_FlowWipeR": [
+    "additiveBlend",
+    "flipbook",
+    "hdrTint",
+    "meshParticle",
+    "rotation3D"
+   ],
+   "arcane_imprint_begin/B03_FlowWipeL": [
+    "additiveBlend",
+    "flipbook",
+    "hdrTint",
+    "meshParticle",
+    "rotation3D"
+   ],
+   "arcane_imprint_begin/B04_HandleSparks": [
+    "additiveBlend",
+    "hdrTint",
+    "linearVelocity",
+    "stretchedBillboard"
+   ],
+   "arcane_imprint_begin/B05_HeadStar": [
+    "additiveBlend",
+    "billboard",
+    "hdrTint"
+   ],
+   "arcane_imprint_begin/B06_TipStarF": [
+    "additiveBlend",
+    "billboard",
+    "hdrTint"
+   ],
+   "arcane_imprint_begin/B07_TipStarB": [
+    "additiveBlend",
+    "billboard",
+    "hdrTint"
+   ],
+   "arcane_imprint_begin/B08_Motes": [
+    "additiveBlend",
+    "billboard",
+    "drag",
+    "hdrTint",
+    "linearVelocity",
+    "noise",
+    "worldSpace"
+   ],
+   "arcane_imprint/S01_ImprintR_first": [
+    "additiveBlend",
+    "hdrTint",
+    "meshParticle",
+    "rotation3D",
+    "stopTail"
+   ],
+   "arcane_imprint/S01_ImprintR": [
+    "additiveBlend",
+    "hdrTint",
+    "meshParticle",
+    "rotation3D",
+    "stopTail"
+   ],
+   "arcane_imprint/S02_ImprintL_first": [
+    "additiveBlend",
+    "hdrTint",
+    "meshParticle",
+    "rotation3D",
+    "stopTail"
+   ],
+   "arcane_imprint/S02_ImprintL": [
+    "additiveBlend",
+    "hdrTint",
+    "meshParticle",
+    "rotation3D",
+    "stopTail"
+   ],
+   "arcane_imprint/S03_HeadGlow_first": [
+    "additiveBlend",
+    "billboard",
+    "hdrTint",
+    "stopTail"
+   ],
+   "arcane_imprint/S03_HeadGlow": [
+    "additiveBlend",
+    "billboard",
+    "hdrTint",
+    "stopTail"
+   ],
+   "arcane_imprint/S04_SheenR": [
+    "additiveBlend",
+    "flipbook",
+    "hdrTint",
+    "meshParticle",
+    "rotation3D",
+    "stopTail"
+   ],
+   "arcane_imprint/S04_SheenL": [
+    "additiveBlend",
+    "flipbook",
+    "hdrTint",
+    "meshParticle",
+    "rotation3D",
+    "stopTail"
+   ],
+   "arcane_imprint/S05_Motes": [
+    "additiveBlend",
+    "billboard",
+    "hdrTint",
+    "linearVelocity",
+    "noise",
+    "worldSpace"
+   ],
+   "arcane_imprint/S06_Glints": [
+    "additiveBlend",
+    "billboard",
+    "hdrTint",
+    "stopTail"
+   ],
+   "arcane_imprint_end/E01_FadeRunesR": [
+    "additiveBlend",
+    "flipbook",
+    "hdrTint",
+    "meshParticle",
+    "rotation3D"
+   ],
+   "arcane_imprint_end/E01_FadeRunesL": [
+    "additiveBlend",
+    "flipbook",
+    "hdrTint",
+    "meshParticle",
+    "rotation3D"
+   ],
+   "arcane_imprint_end/E02_RiseMotes": [
+    "additiveBlend",
+    "billboard",
+    "drag",
+    "hdrTint",
+    "linearVelocity",
+    "noise",
+    "worldSpace"
+   ],
+   "arcane_imprint_end/E03_Glints": [
+    "additiveBlend",
+    "billboard",
+    "hdrTint"
+   ],
+   "arcane_imprint_end/E04_GlowOut": [
+    "additiveBlend",
+    "billboard",
+    "hdrTint"
+   ],
+   "mine_face/F01_CoreStar": [
+    "additiveBlend",
+    "billboard",
+    "hdrTint"
+   ],
+   "mine_face/F02_CoreGlow": [
+    "additiveBlend",
+    "billboard",
+    "hdrTint"
+   ],
+   "mine_face/F03_SquareWave": [
+    "additiveBlend",
+    "hdrTint",
+    "meshParticle"
+   ],
+   "mine_face/F04_Grid": [
+    "additiveBlend",
+    "flipbook",
+    "hdrTint",
+    "meshParticle"
+   ],
+   "mine_face/F05_Sparks": [
+    "additiveBlend",
+    "drag",
+    "hdrTint",
+    "stretchedBillboard"
+   ],
+   "mine_block/C01_CellGlow": [
+    "additiveBlend",
+    "hdrTint",
+    "meshParticle"
+   ],
+   "mine_block/C02_Dust": [
+    "alphaBlend",
+    "billboard",
+    "drag",
+    "flipbook",
+    "gravity",
+    "linearVelocity",
+    "rotationOverLifetime"
+   ],
+   "mine_block/C03_ChipsA": [
+    "alphaBlend",
+    "billboard",
+    "drag",
+    "gravity",
+    "linearVelocity",
+    "rotationOverLifetime"
+   ],
+   "mine_block/C04_ChipsB": [
+    "alphaBlend",
+    "billboard",
+    "drag",
+    "gravity",
+    "linearVelocity",
+    "rotationOverLifetime"
+   ],
+   "mine_block/C05_Motes": [
+    "additiveBlend",
+    "billboard",
+    "drag",
+    "hdrTint",
+    "linearVelocity",
+    "noise"
+   ]
+  }
+ },
+ "sequence": {
+  "sustainStart": 0.6,
+  "hold": {
+   "min": 0.5,
+   "max": 600,
+   "default": 20
+  },
+  "holdInput": "holdDuration",
+  "onSustainStop": "stopEmitting",
+  "onCancel": "jumpToEnd",
+  "triggerInput": null,
+  "onTrigger": null
+ },
+ "salvo": null,
+ "scale": null,
+ "width": null,
+ "systems": [
+  {
+   "id": "arcane_imprint_begin",
+   "role": "attached",
+   "phase": "begin",
+   "endBranch": "any",
+   "duration": 0.7,
+   "loop": false,
+   "layers": [
+    {
+     "id": "B01_FingerStar",
+     "material": "star",
+     "render": {
+      "type": "billboard",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -8,
+     "space": "local",
+     "position": [
+      0.38,
+      0.95,
+      0.22
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.32,
+       0.32
+      ],
+      "size": [
+       0.3,
+       0.3
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0.6
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 0.6,
+        "a": 0.8
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 0.2,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 0.25,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 0.3,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "billboard",
+      "hdrTint"
+     ]
+    },
+    {
+     "id": "B02_FingerGlow",
+     "material": "glow",
+     "render": {
+      "type": "billboard",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": 4,
+     "space": "local",
+     "position": [
+      0.38,
+      0.95,
+      0.22
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.4,
+       0.4
+      ],
+      "size": [
+       0.3,
+       0.3
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         0.93,
+         0.7
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         0.95,
+         0.55,
+         0.18
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 0.55
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 0.6,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 0.3,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 0.8,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "billboard",
+      "hdrTint"
+     ]
+    },
+    {
+     "id": "B03_FlowWipeR",
+     "material": "flow",
+     "render": {
+      "type": "mesh",
+      "mesh": "quad",
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -2,
+     "space": "local",
+     "position": [
+      0.415,
+      1.294,
+      0.4609
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.8,
+       0.8
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": [
+       [
+        -0.95993,
+        -0.95993
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        -1.5708,
+        -1.5708
+       ]
+      ]
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 1,
+        "a": 1
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": {
+      "columns": 4,
+      "rows": 4,
+      "frameOrder": "rowMajorFromTopLeft",
+      "playback": "oncePerLifetime",
+      "cycles": 1
+     },
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "flipbook",
+      "hdrTint",
+      "meshParticle",
+      "rotation3D"
+     ]
+    },
+    {
+     "id": "B03_FlowWipeL",
+     "material": "flow",
+     "render": {
+      "type": "mesh",
+      "mesh": "quad",
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -2,
+     "space": "local",
+     "position": [
+      0.345,
+      1.294,
+      0.4609
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.8,
+       0.8
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": [
+       [
+        -0.95993,
+        -0.95993
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        -1.5708,
+        -1.5708
+       ]
+      ]
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 1,
+        "a": 1
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": {
+      "columns": 4,
+      "rows": 4,
+      "frameOrder": "rowMajorFromTopLeft",
+      "playback": "oncePerLifetime",
+      "cycles": 1
+     },
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "flipbook",
+      "hdrTint",
+      "meshParticle",
+      "rotation3D"
+     ]
+    },
+    {
+     "id": "B04_HandleSparks",
+     "material": "spark",
+     "render": {
+      "type": "stretched",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0.08,
+      "lengthScale": 1
+     },
+     "sortingFudge": -5,
+     "space": "local",
+     "position": [
+      0.38,
+      0.95,
+      0.22
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 2,
+        "cycles": 1,
+        "interval": 0
+       },
+       {
+        "time": 0.07,
+        "count": 2,
+        "cycles": 1,
+        "interval": 0
+       },
+       {
+        "time": 0.14,
+        "count": 2,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "sphere",
+      "radius": 0.02,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.28,
+       0.32
+      ],
+      "size": [
+       0.022,
+       0.032
+      ],
+      "speed": [
+       0,
+       0.15
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        1.88405,
+        1.88405
+       ],
+       [
+        1.31923,
+        1.31923
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         0.98,
+         0.9
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         0.8,
+         0.38
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 0.8,
+        "a": 0.9
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "hdrTint",
+      "linearVelocity",
+      "stretchedBillboard"
+     ]
+    },
+    {
+     "id": "B05_HeadStar",
+     "material": "star",
+     "render": {
+      "type": "billboard",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -8,
+     "space": "local",
+     "position": [
+      0.38,
+      1.5316,
+      0.6272
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0.36,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.28,
+       0.28
+      ],
+      "size": [
+       0.42,
+       0.42
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0.5
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 0.6,
+        "a": 0.7
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 0.2,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 0.25,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 0.2,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "billboard",
+      "hdrTint"
+     ]
+    },
+    {
+     "id": "B06_TipStarF",
+     "material": "star",
+     "render": {
+      "type": "billboard",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -8,
+     "space": "local",
+     "position": [
+      0.38,
+      1.2268,
+      0.8533
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0.6,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.22,
+       0.22
+      ],
+      "size": [
+       0.2,
+       0.2
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0.6
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 1,
+        "a": 1
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 0.2,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 0.3,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 0,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "billboard",
+      "hdrTint"
+     ]
+    },
+    {
+     "id": "B07_TipStarB",
+     "material": "star",
+     "render": {
+      "type": "billboard",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -8,
+     "space": "local",
+     "position": [
+      0.38,
+      1.6398,
+      0.2635
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0.6,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.22,
+       0.22
+      ],
+      "size": [
+       0.2,
+       0.2
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0.6
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 1,
+        "a": 1
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 0.2,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 0.3,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 0,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "billboard",
+      "hdrTint"
+     ]
+    },
+    {
+     "id": "B08_Motes",
+     "material": "mote",
+     "render": {
+      "type": "billboard",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -6,
+     "space": "world",
+     "position": [
+      0.38,
+      1.5316,
+      0.6272
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0.38,
+        "count": 5,
+        "cycles": 1,
+        "interval": 0
+       },
+       {
+        "time": 0.6,
+        "count": 4,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "sphere",
+      "radius": 0.2,
+      "radiusThickness": 0.5,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.6,
+       1
+      ],
+      "size": [
+       0.02,
+       0.035
+      ],
+      "speed": [
+       0.1,
+       0.35
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "world",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0.25,
+        0.5
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 2,
+     "noise": {
+      "strength": 0.2,
+      "frequency": 1.5,
+      "scrollSpeed": 0.6
+     },
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         0.98,
+         0.9
+        ]
+       },
+       {
+        "t": 0.5,
+        "rgb": [
+         1,
+         0.8,
+         0.38
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         0.95,
+         0.55,
+         0.18
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 0
+       },
+       {
+        "t": 0.15,
+        "a": 1
+       },
+       {
+        "t": 0.7,
+        "a": 0.7
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 0.4,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "billboard",
+      "drag",
+      "hdrTint",
+      "linearVelocity",
+      "noise",
+      "worldSpace"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arcane_imprint",
+   "role": "attached",
+   "phase": "sustain",
+   "endBranch": "any",
+   "duration": 2,
+   "loop": true,
+   "layers": [
+    {
+     "id": "S01_ImprintR_first",
+     "material": "imprint",
+     "render": {
+      "type": "mesh",
+      "mesh": "quad",
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -2,
+     "space": "local",
+     "position": [
+      0.415,
+      1.294,
+      0.4609
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       1,
+       1
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": [
+       [
+        -0.95993,
+        -0.95993
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        -1.5708,
+        -1.5708
+       ]
+      ]
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "jumpToTail",
+      "tail": 0.2
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "hdrTint",
+      "meshParticle",
+      "rotation3D",
+      "stopTail"
+     ]
+    },
+    {
+     "id": "S01_ImprintR",
+     "material": "imprint",
+     "render": {
+      "type": "mesh",
+      "mesh": "quad",
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -2,
+     "space": "local",
+     "position": [
+      0.415,
+      1.294,
+      0.4609
+     ],
+     "emission": {
+      "rateOverTime": 1,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       2,
+       2
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": [
+       [
+        -0.95993,
+        -0.95993
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        -1.5708,
+        -1.5708
+       ]
+      ]
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 0
+       },
+       {
+        "t": 0.5,
+        "a": 1
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "jumpToTail",
+      "tail": 0.2
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "hdrTint",
+      "meshParticle",
+      "rotation3D",
+      "stopTail"
+     ]
+    },
+    {
+     "id": "S02_ImprintL_first",
+     "material": "imprint",
+     "render": {
+      "type": "mesh",
+      "mesh": "quad",
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -2,
+     "space": "local",
+     "position": [
+      0.345,
+      1.294,
+      0.4609
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       1,
+       1
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": [
+       [
+        -0.95993,
+        -0.95993
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        -1.5708,
+        -1.5708
+       ]
+      ]
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "jumpToTail",
+      "tail": 0.2
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "hdrTint",
+      "meshParticle",
+      "rotation3D",
+      "stopTail"
+     ]
+    },
+    {
+     "id": "S02_ImprintL",
+     "material": "imprint",
+     "render": {
+      "type": "mesh",
+      "mesh": "quad",
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -2,
+     "space": "local",
+     "position": [
+      0.345,
+      1.294,
+      0.4609
+     ],
+     "emission": {
+      "rateOverTime": 1,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       2,
+       2
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": [
+       [
+        -0.95993,
+        -0.95993
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        -1.5708,
+        -1.5708
+       ]
+      ]
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 0
+       },
+       {
+        "t": 0.5,
+        "a": 1
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "jumpToTail",
+      "tail": 0.2
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "hdrTint",
+      "meshParticle",
+      "rotation3D",
+      "stopTail"
+     ]
+    },
+    {
+     "id": "S03_HeadGlow_first",
+     "material": "glow",
+     "render": {
+      "type": "billboard",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": 4,
+     "space": "local",
+     "position": [
+      0.38,
+      1.5316,
+      0.6272
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       1.2,
+       1.2
+      ],
+      "size": [
+       0.5,
+       0.5
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         0.8,
+         0.38
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         0.8,
+         0.38
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 0.14
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "jumpToTail",
+      "tail": 0.2
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "billboard",
+      "hdrTint",
+      "stopTail"
+     ]
+    },
+    {
+     "id": "S03_HeadGlow",
+     "material": "glow",
+     "render": {
+      "type": "billboard",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": 4,
+     "space": "local",
+     "position": [
+      0.38,
+      1.5316,
+      0.6272
+     ],
+     "emission": {
+      "rateOverTime": 0.8333333333333334,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       2.4,
+       2.4
+      ],
+      "size": [
+       0.5,
+       0.5
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         0.8,
+         0.38
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         0.8,
+         0.38
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 0
+       },
+       {
+        "t": 0.5,
+        "a": 0.14
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "jumpToTail",
+      "tail": 0.2
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "billboard",
+      "hdrTint",
+      "stopTail"
+     ]
+    },
+    {
+     "id": "S04_SheenR",
+     "material": "sheen",
+     "render": {
+      "type": "mesh",
+      "mesh": "quad",
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -2,
+     "space": "local",
+     "position": [
+      0.415,
+      1.294,
+      0.4609
+     ],
+     "emission": {
+      "rateOverTime": 0.55,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0.5,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.75,
+       0.75
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": [
+       [
+        -0.95993,
+        -0.95993
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        -1.5708,
+        -1.5708
+       ]
+      ]
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 1,
+        "a": 1
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": {
+      "columns": 4,
+      "rows": 4,
+      "frameOrder": "rowMajorFromTopLeft",
+      "playback": "oncePerLifetime",
+      "cycles": 1
+     },
+     "animation": null,
+     "onStop": {
+      "mode": "jumpToTail",
+      "tail": 0.1
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "flipbook",
+      "hdrTint",
+      "meshParticle",
+      "rotation3D",
+      "stopTail"
+     ]
+    },
+    {
+     "id": "S04_SheenL",
+     "material": "sheen",
+     "render": {
+      "type": "mesh",
+      "mesh": "quad",
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -2,
+     "space": "local",
+     "position": [
+      0.345,
+      1.294,
+      0.4609
+     ],
+     "emission": {
+      "rateOverTime": 0.55,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0.5,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.75,
+       0.75
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": [
+       [
+        -0.95993,
+        -0.95993
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        -1.5708,
+        -1.5708
+       ]
+      ]
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 1,
+        "a": 1
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": {
+      "columns": 4,
+      "rows": 4,
+      "frameOrder": "rowMajorFromTopLeft",
+      "playback": "oncePerLifetime",
+      "cycles": 1
+     },
+     "animation": null,
+     "onStop": {
+      "mode": "jumpToTail",
+      "tail": 0.1
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "flipbook",
+      "hdrTint",
+      "meshParticle",
+      "rotation3D",
+      "stopTail"
+     ]
+    },
+    {
+     "id": "S05_Motes",
+     "material": "mote",
+     "render": {
+      "type": "billboard",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -6,
+     "space": "world",
+     "position": [
+      0.38,
+      1.5316,
+      0.6272
+     ],
+     "emission": {
+      "rateOverTime": 2.2,
+      "rateOverDistance": 0,
+      "bursts": []
+     },
+     "shape": {
+      "type": "sphere",
+      "radius": 0.2,
+      "radiusThickness": 0.6,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.8,
+       1.3
+      ],
+      "size": [
+       0.016,
+       0.03
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "world",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0.15,
+        0.35
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": {
+      "strength": 0.15,
+      "frequency": 1.3,
+      "scrollSpeed": 0.5
+     },
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         0.93,
+         0.7
+        ]
+       },
+       {
+        "t": 0.6,
+        "rgb": [
+         1,
+         0.8,
+         0.38
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         0.95,
+         0.55,
+         0.18
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 0
+       },
+       {
+        "t": 0.2,
+        "a": 0.9
+       },
+       {
+        "t": 0.7,
+        "a": 0.6
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 0.4,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "billboard",
+      "hdrTint",
+      "linearVelocity",
+      "noise",
+      "worldSpace"
+     ]
+    },
+    {
+     "id": "S06_Glints",
+     "material": "star",
+     "render": {
+      "type": "billboard",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -8,
+     "space": "local",
+     "position": [
+      0.38,
+      1.5316,
+      0.6272
+     ],
+     "emission": {
+      "rateOverTime": 0.7,
+      "rateOverDistance": 0,
+      "bursts": []
+     },
+     "shape": {
+      "type": "sphere",
+      "radius": 0.22,
+      "radiusThickness": 0.3,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.26,
+       0.26
+      ],
+      "size": [
+       0.09,
+       0.15
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0.8
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 1,
+        "a": 0.6
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 0,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 0.35,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 0,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "jumpToTail",
+      "tail": 0.1
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "billboard",
+      "hdrTint",
+      "stopTail"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arcane_imprint_end",
+   "role": "attached",
+   "phase": "end",
+   "endBranch": "any",
+   "duration": 0.3,
+   "loop": false,
+   "layers": [
+    {
+     "id": "E01_FadeRunesR",
+     "material": "fade",
+     "render": {
+      "type": "mesh",
+      "mesh": "quad",
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -2,
+     "space": "local",
+     "position": [
+      0.415,
+      1.294,
+      0.4609
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.75,
+       0.75
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": [
+       [
+        -0.95993,
+        -0.95993
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        -1.5708,
+        -1.5708
+       ]
+      ]
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 1,
+        "a": 1
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": {
+      "columns": 4,
+      "rows": 4,
+      "frameOrder": "rowMajorFromTopLeft",
+      "playback": "oncePerLifetime",
+      "cycles": 1
+     },
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "flipbook",
+      "hdrTint",
+      "meshParticle",
+      "rotation3D"
+     ]
+    },
+    {
+     "id": "E01_FadeRunesL",
+     "material": "fade",
+     "render": {
+      "type": "mesh",
+      "mesh": "quad",
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -2,
+     "space": "local",
+     "position": [
+      0.345,
+      1.294,
+      0.4609
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.75,
+       0.75
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": [
+       [
+        -0.95993,
+        -0.95993
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        -1.5708,
+        -1.5708
+       ]
+      ]
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 1,
+        "a": 1
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": {
+      "columns": 4,
+      "rows": 4,
+      "frameOrder": "rowMajorFromTopLeft",
+      "playback": "oncePerLifetime",
+      "cycles": 1
+     },
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "flipbook",
+      "hdrTint",
+      "meshParticle",
+      "rotation3D"
+     ]
+    },
+    {
+     "id": "E02_RiseMotes",
+     "material": "mote",
+     "render": {
+      "type": "billboard",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -6,
+     "space": "world",
+     "position": [
+      0.38,
+      1.5316,
+      0.6272
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0.02,
+        "count": 6,
+        "cycles": 1,
+        "interval": 0
+       },
+       {
+        "time": 0.2,
+        "count": 6,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "sphere",
+      "radius": 0.28,
+      "radiusThickness": 0.5,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.8,
+       1.3
+      ],
+      "size": [
+       0.02,
+       0.036
+      ],
+      "speed": [
+       0.1,
+       0.4
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "world",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0.3,
+        0.6
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 2,
+     "noise": {
+      "strength": 0.2,
+      "frequency": 1.4,
+      "scrollSpeed": 0.6
+     },
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         0.98,
+         0.9
+        ]
+       },
+       {
+        "t": 0.4,
+        "rgb": [
+         1,
+         0.8,
+         0.38
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         0.95,
+         0.55,
+         0.18
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 0.6,
+        "a": 0.7
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 0.3,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "billboard",
+      "drag",
+      "hdrTint",
+      "linearVelocity",
+      "noise",
+      "worldSpace"
+     ]
+    },
+    {
+     "id": "E03_Glints",
+     "material": "star",
+     "render": {
+      "type": "billboard",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -8,
+     "space": "local",
+     "position": [
+      0.38,
+      1.5316,
+      0.6272
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0.05,
+        "count": 2,
+        "cycles": 1,
+        "interval": 0
+       },
+       {
+        "time": 0.25,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "sphere",
+      "radius": 0.25,
+      "radiusThickness": 0.2,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.22,
+       0.22
+      ],
+      "size": [
+       0.1,
+       0.16
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0.8
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 1,
+        "a": 1
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 0.2,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 0.3,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 0,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "billboard",
+      "hdrTint"
+     ]
+    },
+    {
+     "id": "E04_GlowOut",
+     "material": "glow",
+     "render": {
+      "type": "billboard",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": 4,
+     "space": "local",
+     "position": [
+      0.38,
+      1.5316,
+      0.6272
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.45,
+       0.45
+      ],
+      "size": [
+       0.55,
+       0.55
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         0.93,
+         0.7
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         0.95,
+         0.55,
+         0.18
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 0.3
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "billboard",
+      "hdrTint"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mine_face",
+   "role": "impact",
+   "phase": "main",
+   "endBranch": "any",
+   "duration": 0.05,
+   "loop": false,
+   "layers": [
+    {
+     "id": "F01_CoreStar",
+     "material": "star",
+     "render": {
+      "type": "billboard",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -8,
+     "space": "local",
+     "position": [
+      0,
+      0.08,
+      0
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.2,
+       0.2
+      ],
+      "size": [
+       0.75,
+       0.75
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0.5
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 0.6,
+        "a": 0.7
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 0.3,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 0.2,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 0.2,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "billboard",
+      "hdrTint"
+     ]
+    },
+    {
+     "id": "F02_CoreGlow",
+     "material": "glow",
+     "render": {
+      "type": "billboard",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": 4,
+     "space": "local",
+     "position": [
+      0,
+      0.1,
+      0
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.2,
+       0.2
+      ],
+      "size": [
+       0.9,
+       0.9
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         0.93,
+         0.7
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         0.95,
+         0.55,
+         0.18
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 0.45
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 0.6,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 1.1,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "billboard",
+      "hdrTint"
+     ]
+    },
+    {
+     "id": "F03_SquareWave",
+     "material": "wave",
+     "render": {
+      "type": "mesh",
+      "mesh": "quad",
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -2,
+     "space": "local",
+     "position": [
+      0,
+      0.03,
+      0
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.26,
+       0.26
+      ],
+      "size": [
+       1,
+       1
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         0.98,
+         0.9
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         0.8,
+         0.38
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 0.6,
+        "a": 0.7
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 0.35,
+       "inTangent": 0,
+       "outTangent": 14
+      },
+      {
+       "t": 0.75,
+       "value": 3.1,
+       "inTangent": 1.5,
+       "outTangent": 0.4
+      },
+      {
+       "t": 1,
+       "value": 3.2,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "hdrTint",
+      "meshParticle"
+     ]
+    },
+    {
+     "id": "F04_Grid",
+     "material": "grid",
+     "render": {
+      "type": "mesh",
+      "mesh": "quad",
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -1,
+     "space": "local",
+     "position": [
+      0,
+      0.02,
+      0
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.45,
+       0.45
+      ],
+      "size": [
+       3,
+       3
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 1,
+        "a": 1
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": {
+      "columns": 4,
+      "rows": 4,
+      "frameOrder": "rowMajorFromTopLeft",
+      "playback": "oncePerLifetime",
+      "cycles": 1
+     },
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "flipbook",
+      "hdrTint",
+      "meshParticle"
+     ]
+    },
+    {
+     "id": "F05_Sparks",
+     "material": "spark",
+     "render": {
+      "type": "stretched",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0.05,
+      "lengthScale": 1
+     },
+     "sortingFudge": -5,
+     "space": "local",
+     "position": [
+      0,
+      0.06,
+      0
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 8,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "circle",
+      "radius": 0.08,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.14,
+       0.24
+      ],
+      "size": [
+       0.025,
+       0.04
+      ],
+      "speed": [
+       2.5,
+       4
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 6,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         0.98,
+         0.9
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         0.8,
+         0.38
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 0.7,
+        "a": 0.8
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 0.4,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "drag",
+      "hdrTint",
+      "stretchedBillboard"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mine_block",
+   "role": "impact",
+   "phase": "main",
+   "endBranch": "any",
+   "duration": 0.05,
+   "loop": false,
+   "layers": [
+    {
+     "id": "C01_CellGlow",
+     "material": "cell",
+     "render": {
+      "type": "mesh",
+      "mesh": "quad",
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -1,
+     "space": "local",
+     "position": [
+      0,
+      0.025,
+      0
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "none",
+      "radius": 0,
+      "radiusThickness": 1,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.28,
+       0.28
+      ],
+      "size": [
+       0.98,
+       0.98
+      ],
+      "speed": [
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 0,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         0.98,
+         0.9
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         0.95,
+         0.55,
+         0.18
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 0
+       },
+       {
+        "t": 0.12,
+        "a": 0.45
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "hdrTint",
+      "meshParticle"
+     ]
+    },
+    {
+     "id": "C02_Dust",
+     "material": "dust",
+     "render": {
+      "type": "billboard",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": 20,
+     "space": "local",
+     "position": [
+      0,
+      -0.15,
+      0
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0.01,
+        "count": 2,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "sphere",
+      "radius": 0.25,
+      "radiusThickness": 0.6,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.6,
+       0.9
+      ],
+      "size": [
+       0.42,
+       0.6
+      ],
+      "speed": [
+       0.15,
+       0.35
+      ],
+      "rotation": [
+       0,
+       6.28319
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       -0.6,
+       0.6
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0.35,
+        0.6
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0.08,
+     "drag": 2.4,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 0
+       },
+       {
+        "t": 0.12,
+        "a": 0.55
+       },
+       {
+        "t": 0.6,
+        "a": 0.35
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 0.55,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 1.15,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": {
+      "columns": 4,
+      "rows": 4,
+      "frameOrder": "rowMajorFromTopLeft",
+      "playback": "oncePerLifetime",
+      "cycles": 1
+     },
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "alphaBlend",
+      "billboard",
+      "drag",
+      "flipbook",
+      "gravity",
+      "linearVelocity",
+      "rotationOverLifetime"
+     ]
+    },
+    {
+     "id": "C03_ChipsA",
+     "material": "chipA",
+     "render": {
+      "type": "billboard",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -2,
+     "space": "local",
+     "position": [
+      0,
+      -0.2,
+      0
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0,
+        "count": 2,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "sphere",
+      "radius": 0.25,
+      "radiusThickness": 0.5,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.4,
+       0.6
+      ],
+      "size": [
+       0.06,
+       0.1
+      ],
+      "speed": [
+       0.6,
+       1.3
+      ],
+      "rotation": [
+       0,
+       6.28319
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       -14,
+       14
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0.8,
+        1.4
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 1.7,
+     "drag": 1,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 0.75,
+        "a": 1
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "alphaBlend",
+      "billboard",
+      "drag",
+      "gravity",
+      "linearVelocity",
+      "rotationOverLifetime"
+     ]
+    },
+    {
+     "id": "C04_ChipsB",
+     "material": "chipB",
+     "render": {
+      "type": "billboard",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -2,
+     "space": "local",
+     "position": [
+      0,
+      -0.2,
+      0
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0.01,
+        "count": 1,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "sphere",
+      "radius": 0.25,
+      "radiusThickness": 0.5,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.4,
+       0.6
+      ],
+      "size": [
+       0.05,
+       0.08
+      ],
+      "speed": [
+       0.6,
+       1.3
+      ],
+      "rotation": [
+       0,
+       6.28319
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       -18,
+       18
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "local",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0.6,
+        1.2
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 1.7,
+     "drag": 1,
+     "noise": null,
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 1
+       },
+       {
+        "t": 0.75,
+        "a": 1
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "alphaBlend",
+      "billboard",
+      "drag",
+      "gravity",
+      "linearVelocity",
+      "rotationOverLifetime"
+     ]
+    },
+    {
+     "id": "C05_Motes",
+     "material": "mote",
+     "render": {
+      "type": "billboard",
+      "mesh": null,
+      "model": null,
+      "velocityScale": 0,
+      "lengthScale": 1
+     },
+     "sortingFudge": -6,
+     "space": "local",
+     "position": [
+      0,
+      0.05,
+      0
+     ],
+     "emission": {
+      "rateOverTime": 0,
+      "rateOverDistance": 0,
+      "bursts": [
+       {
+        "time": 0.02,
+        "count": 2,
+        "cycles": 1,
+        "interval": 0
+       }
+      ]
+     },
+     "shape": {
+      "type": "circle",
+      "radius": 0.35,
+      "radiusThickness": 0.8,
+      "offset": [
+       0,
+       0,
+       0
+      ],
+      "height": 0,
+      "width": 0,
+      "depth": 0
+     },
+     "start": {
+      "lifetime": [
+       0.45,
+       0.7
+      ],
+      "size": [
+       0.018,
+       0.03
+      ],
+      "speed": [
+       0.05,
+       0.2
+      ],
+      "rotation": [
+       0,
+       0
+      ],
+      "rotation3D": null
+     },
+     "rotationOverLifetime": {
+      "x": [
+       0,
+       0
+      ],
+      "y": [
+       0,
+       0
+      ],
+      "z": [
+       0,
+       0
+      ]
+     },
+     "velocityOverLifetime": {
+      "space": "world",
+      "linear": [
+       [
+        0,
+        0
+       ],
+       [
+        0.2,
+        0.4
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "orbitalY": [
+       0,
+       0
+      ],
+      "radial": [
+       0,
+       0
+      ]
+     },
+     "gravityModifier": 0,
+     "drag": 2,
+     "noise": {
+      "strength": 0.2,
+      "frequency": 1.5,
+      "scrollSpeed": 0.6
+     },
+     "colorOverLifetime": {
+      "color": [
+       {
+        "t": 0,
+        "rgb": [
+         1,
+         0.93,
+         0.7
+        ]
+       },
+       {
+        "t": 1,
+        "rgb": [
+         1,
+         0.8,
+         0.38
+        ]
+       }
+      ],
+      "alpha": [
+       {
+        "t": 0,
+        "a": 0
+       },
+       {
+        "t": 0.15,
+        "a": 1
+       },
+       {
+        "t": 0.6,
+        "a": 0.7
+       },
+       {
+        "t": 1,
+        "a": 0
+       }
+      ]
+     },
+     "sizeOverLifetime": [
+      {
+       "t": 0,
+       "value": 1,
+       "inTangent": 0,
+       "outTangent": 0
+      },
+      {
+       "t": 1,
+       "value": 0.3,
+       "inTangent": 0,
+       "outTangent": 0
+      }
+     ],
+     "flipbook": null,
+     "animation": null,
+     "onStop": {
+      "mode": "finish",
+      "tail": 0
+     },
+     "trail": null,
+     "path": null,
+     "requires": [
+      "additiveBlend",
+      "billboard",
+      "drag",
+      "hdrTint",
+      "linearVelocity",
+      "noise"
+     ]
+    }
+   ]
+  }
+ ],
+ "demo": {
+  "note": "non-normative preview scene; not part of the effect",
+  "endTail": 1.6,
+  "bg": [
+   0.27,
+   0.28,
+   0.3
+  ],
+  "floor": [
+   0.22,
+   0.225,
+   0.235
+  ],
+  "grid": [
+   0.19,
+   0.195,
+   0.205
+  ],
+  "dummy": {
+   "height": 1.8
+  },
+  "maxImpacts": 24,
+  "scenarios": {
+   "wall": {
+    "label": "벽 3×3 채굴 ×3 (유지 6초로 축약)",
+    "path": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ],
+      0
+     ]
+    ],
+    "casts": [
+     {
+      "start": 0,
+      "hold": 6
+     }
+    ],
+    "props": [
+     {
+      "c": [
+       0.38,
+       1.2449,
+       0.4265
+      ],
+      "e": [
+       0.022,
+       0.37,
+       0.022
+      ],
+      "rx": 35,
+      "shade": [
+       0.42,
+       0.28,
+       0.16
+      ]
+     },
+     {
+      "c": [
+       0.38,
+       1.5357,
+       0.6301
+      ],
+      "e": [
+       0.03,
+       0.036,
+       0.125
+      ],
+      "rx": 35,
+      "shade": [
+       0.62,
+       0.64,
+       0.68
+      ]
+     },
+     {
+      "c": [
+       0.38,
+       1.3432,
+       0.7883
+      ],
+      "e": [
+       0.028,
+       0.028,
+       0.135
+      ],
+      "rx": 60.7,
+      "shade": [
+       0.62,
+       0.64,
+       0.68
+      ]
+     },
+     {
+      "c": [
+       0.38,
+       1.6185,
+       0.3951
+      ],
+      "e": [
+       0.028,
+       0.028,
+       0.135
+      ],
+      "rx": 9.3,
+      "shade": [
+       0.62,
+       0.64,
+       0.68
+      ]
+     },
+     {
+      "c": [
+       -2,
+       0.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       -2,
+       1.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       -2,
+       2.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       -2,
+       3.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       -1,
+       0.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 1.4
+     },
+     {
+      "c": [
+       -1,
+       1.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 1.4
+     },
+     {
+      "c": [
+       -1,
+       2.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 1.4
+     },
+     {
+      "c": [
+       -1,
+       3.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       0,
+       0.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 1.4
+     },
+     {
+      "c": [
+       0,
+       1.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 1.4
+     },
+     {
+      "c": [
+       0,
+       2.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 1.4
+     },
+     {
+      "c": [
+       0,
+       3.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       1,
+       0.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 1.4
+     },
+     {
+      "c": [
+       1,
+       1.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 1.4
+     },
+     {
+      "c": [
+       1,
+       2.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 1.4
+     },
+     {
+      "c": [
+       1,
+       3.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       2,
+       0.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       2,
+       1.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       2,
+       2.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       2,
+       3.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       -2,
+       0.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       -2,
+       1.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       -2,
+       2.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       -2,
+       3.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       -1,
+       0.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 2.8
+     },
+     {
+      "c": [
+       -1,
+       1.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 2.8
+     },
+     {
+      "c": [
+       -1,
+       2.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 2.8
+     },
+     {
+      "c": [
+       -1,
+       3.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       0,
+       0.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 2.8
+     },
+     {
+      "c": [
+       0,
+       1.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 2.8
+     },
+     {
+      "c": [
+       0,
+       2.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 2.8
+     },
+     {
+      "c": [
+       0,
+       3.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       1,
+       0.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 2.8
+     },
+     {
+      "c": [
+       1,
+       1.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 2.8
+     },
+     {
+      "c": [
+       1,
+       2.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 2.8
+     },
+     {
+      "c": [
+       1,
+       3.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       2,
+       0.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       2,
+       1.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       2,
+       2.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       2,
+       3.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       -2,
+       0.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       -2,
+       1.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       -2,
+       2.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       -2,
+       3.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       -1,
+       0.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 4.199999999999999
+     },
+     {
+      "c": [
+       -1,
+       1.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 4.199999999999999
+     },
+     {
+      "c": [
+       -1,
+       2.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 4.199999999999999
+     },
+     {
+      "c": [
+       -1,
+       3.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       0,
+       0.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 4.199999999999999
+     },
+     {
+      "c": [
+       0,
+       1.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 4.199999999999999
+     },
+     {
+      "c": [
+       0,
+       2.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 4.199999999999999
+     },
+     {
+      "c": [
+       0,
+       3.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       1,
+       0.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 4.199999999999999
+     },
+     {
+      "c": [
+       1,
+       1.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 4.199999999999999
+     },
+     {
+      "c": [
+       1,
+       2.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 4.199999999999999
+     },
+     {
+      "c": [
+       1,
+       3.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       2,
+       0.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       2,
+       1.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       2,
+       2.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       2,
+       3.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     }
+    ],
+    "hits": [
+     {
+      "t": 1.4,
+      "point": [
+       0,
+       1.5,
+       1.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_face"
+     },
+     {
+      "t": 1.4,
+      "point": [
+       0,
+       1.5,
+       1.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       -1,
+       0.5,
+       1.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       -1,
+       1.5,
+       1.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       -1,
+       2.5,
+       1.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       0,
+       0.5,
+       1.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       0,
+       2.5,
+       1.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       1,
+       0.5,
+       1.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       1,
+       1.5,
+       1.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       1,
+       2.5,
+       1.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.8,
+      "point": [
+       0,
+       1.5,
+       2.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_face"
+     },
+     {
+      "t": 2.8,
+      "point": [
+       0,
+       1.5,
+       2.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.85,
+      "point": [
+       -1,
+       0.5,
+       2.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.85,
+      "point": [
+       -1,
+       1.5,
+       2.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.85,
+      "point": [
+       -1,
+       2.5,
+       2.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.85,
+      "point": [
+       0,
+       0.5,
+       2.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.85,
+      "point": [
+       0,
+       2.5,
+       2.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.85,
+      "point": [
+       1,
+       0.5,
+       2.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.85,
+      "point": [
+       1,
+       1.5,
+       2.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.85,
+      "point": [
+       1,
+       2.5,
+       2.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 4.199999999999999,
+      "point": [
+       0,
+       1.5,
+       3.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_face"
+     },
+     {
+      "t": 4.2,
+      "point": [
+       0,
+       1.5,
+       3.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 4.25,
+      "point": [
+       -1,
+       0.5,
+       3.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 4.25,
+      "point": [
+       -1,
+       1.5,
+       3.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 4.25,
+      "point": [
+       -1,
+       2.5,
+       3.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 4.25,
+      "point": [
+       0,
+       0.5,
+       3.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 4.25,
+      "point": [
+       0,
+       2.5,
+       3.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 4.25,
+      "point": [
+       1,
+       0.5,
+       3.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 4.25,
+      "point": [
+       1,
+       1.5,
+       3.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 4.25,
+      "point": [
+       1,
+       2.5,
+       3.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     }
+    ],
+    "camera": {
+     "target": [
+      0.3,
+      1.35,
+      0.9
+     ],
+     "dist": 4.3,
+     "yaw": -50,
+     "pitch": 15
+    }
+   },
+   "tool": {
+    "label": "각인 생성 → 유지 → 해제 (클로즈업)",
+    "path": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ],
+      0
+     ]
+    ],
+    "casts": [
+     {
+      "start": 0,
+      "hold": 3
+     }
+    ],
+    "props": [
+     {
+      "c": [
+       0.38,
+       1.2449,
+       0.4265
+      ],
+      "e": [
+       0.022,
+       0.37,
+       0.022
+      ],
+      "rx": 35,
+      "shade": [
+       0.42,
+       0.28,
+       0.16
+      ]
+     },
+     {
+      "c": [
+       0.38,
+       1.5357,
+       0.6301
+      ],
+      "e": [
+       0.03,
+       0.036,
+       0.125
+      ],
+      "rx": 35,
+      "shade": [
+       0.62,
+       0.64,
+       0.68
+      ]
+     },
+     {
+      "c": [
+       0.38,
+       1.3432,
+       0.7883
+      ],
+      "e": [
+       0.028,
+       0.028,
+       0.135
+      ],
+      "rx": 60.7,
+      "shade": [
+       0.62,
+       0.64,
+       0.68
+      ]
+     },
+     {
+      "c": [
+       0.38,
+       1.6185,
+       0.3951
+      ],
+      "e": [
+       0.028,
+       0.028,
+       0.135
+      ],
+      "rx": 9.3,
+      "shade": [
+       0.62,
+       0.64,
+       0.68
+      ]
+     }
+    ],
+    "hits": [],
+    "camera": {
+     "target": [
+      0.38,
+      1.4116,
+      0.6272
+     ],
+     "dist": 1.45,
+     "yaw": -25,
+     "pitch": 8
+    }
+   },
+   "floor": {
+    "label": "바닥 3×3 채굴 ×2",
+    "path": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ],
+      0
+     ]
+    ],
+    "casts": [
+     {
+      "start": 0,
+      "hold": 4
+     }
+    ],
+    "props": [
+     {
+      "c": [
+       0.38,
+       1.2449,
+       0.4265
+      ],
+      "e": [
+       0.022,
+       0.37,
+       0.022
+      ],
+      "rx": 35,
+      "shade": [
+       0.42,
+       0.28,
+       0.16
+      ]
+     },
+     {
+      "c": [
+       0.38,
+       1.5357,
+       0.6301
+      ],
+      "e": [
+       0.03,
+       0.036,
+       0.125
+      ],
+      "rx": 35,
+      "shade": [
+       0.62,
+       0.64,
+       0.68
+      ]
+     },
+     {
+      "c": [
+       0.38,
+       1.3432,
+       0.7883
+      ],
+      "e": [
+       0.028,
+       0.028,
+       0.135
+      ],
+      "rx": 60.7,
+      "shade": [
+       0.62,
+       0.64,
+       0.68
+      ]
+     },
+     {
+      "c": [
+       0.38,
+       1.6185,
+       0.3951
+      ],
+      "e": [
+       0.028,
+       0.028,
+       0.135
+      ],
+      "rx": 9.3,
+      "shade": [
+       0.62,
+       0.64,
+       0.68
+      ]
+     }
+    ],
+    "hits": [
+     {
+      "t": 1.4,
+      "point": [
+       0,
+       0,
+       1.6
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "incoming": [
+       0,
+       0,
+       1
+      ],
+      "system": "mine_face"
+     },
+     {
+      "t": 1.4,
+      "point": [
+       0,
+       0,
+       1.6
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "incoming": [
+       0,
+       0,
+       1
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       -1,
+       0,
+       0.6000000000000001
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "incoming": [
+       0,
+       0,
+       1
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       -1,
+       0,
+       1.6
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "incoming": [
+       0,
+       0,
+       1
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       -1,
+       0,
+       2.6
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "incoming": [
+       0,
+       0,
+       1
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       0,
+       0,
+       0.6000000000000001
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "incoming": [
+       0,
+       0,
+       1
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       0,
+       0,
+       2.6
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "incoming": [
+       0,
+       0,
+       1
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       1,
+       0,
+       0.6000000000000001
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "incoming": [
+       0,
+       0,
+       1
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       1,
+       0,
+       1.6
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "incoming": [
+       0,
+       0,
+       1
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       1,
+       0,
+       2.6
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "incoming": [
+       0,
+       0,
+       1
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.9,
+      "point": [
+       0,
+       0,
+       1.6
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "incoming": [
+       0,
+       0,
+       1
+      ],
+      "system": "mine_face"
+     },
+     {
+      "t": 2.9,
+      "point": [
+       0,
+       0,
+       1.6
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "incoming": [
+       0,
+       0,
+       1
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.95,
+      "point": [
+       -1,
+       0,
+       0.6000000000000001
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "incoming": [
+       0,
+       0,
+       1
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.95,
+      "point": [
+       -1,
+       0,
+       1.6
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "incoming": [
+       0,
+       0,
+       1
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.95,
+      "point": [
+       -1,
+       0,
+       2.6
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "incoming": [
+       0,
+       0,
+       1
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.95,
+      "point": [
+       0,
+       0,
+       0.6000000000000001
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "incoming": [
+       0,
+       0,
+       1
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.95,
+      "point": [
+       0,
+       0,
+       2.6
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "incoming": [
+       0,
+       0,
+       1
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.95,
+      "point": [
+       1,
+       0,
+       0.6000000000000001
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "incoming": [
+       0,
+       0,
+       1
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.95,
+      "point": [
+       1,
+       0,
+       1.6
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "incoming": [
+       0,
+       0,
+       1
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.95,
+      "point": [
+       1,
+       0,
+       2.6
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ],
+      "incoming": [
+       0,
+       0,
+       1
+      ],
+      "system": "mine_block"
+     }
+    ],
+    "camera": {
+     "target": [
+      0.2,
+      0.6,
+      1.2
+     ],
+     "dist": 4.6,
+     "yaw": -40,
+     "pitch": 34
+    }
+   },
+   "full": {
+    "label": "기본 유지 20초 (슬라이더)",
+    "path": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ],
+      0
+     ]
+    ],
+    "props": [
+     {
+      "c": [
+       0.38,
+       1.2449,
+       0.4265
+      ],
+      "e": [
+       0.022,
+       0.37,
+       0.022
+      ],
+      "rx": 35,
+      "shade": [
+       0.42,
+       0.28,
+       0.16
+      ]
+     },
+     {
+      "c": [
+       0.38,
+       1.5357,
+       0.6301
+      ],
+      "e": [
+       0.03,
+       0.036,
+       0.125
+      ],
+      "rx": 35,
+      "shade": [
+       0.62,
+       0.64,
+       0.68
+      ]
+     },
+     {
+      "c": [
+       0.38,
+       1.3432,
+       0.7883
+      ],
+      "e": [
+       0.028,
+       0.028,
+       0.135
+      ],
+      "rx": 60.7,
+      "shade": [
+       0.62,
+       0.64,
+       0.68
+      ]
+     },
+     {
+      "c": [
+       0.38,
+       1.6185,
+       0.3951
+      ],
+      "e": [
+       0.028,
+       0.028,
+       0.135
+      ],
+      "rx": 9.3,
+      "shade": [
+       0.62,
+       0.64,
+       0.68
+      ]
+     },
+     {
+      "c": [
+       -2,
+       0.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       -2,
+       1.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       -2,
+       2.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       -2,
+       3.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       -1,
+       0.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 1.4
+     },
+     {
+      "c": [
+       -1,
+       1.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 1.4
+     },
+     {
+      "c": [
+       -1,
+       2.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 1.4
+     },
+     {
+      "c": [
+       -1,
+       3.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       0,
+       0.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 1.4
+     },
+     {
+      "c": [
+       0,
+       1.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 1.4
+     },
+     {
+      "c": [
+       0,
+       2.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 1.4
+     },
+     {
+      "c": [
+       0,
+       3.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       1,
+       0.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 1.4
+     },
+     {
+      "c": [
+       1,
+       1.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 1.4
+     },
+     {
+      "c": [
+       1,
+       2.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 1.4
+     },
+     {
+      "c": [
+       1,
+       3.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       2,
+       0.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       2,
+       1.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       2,
+       2.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       2,
+       3.5,
+       1.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       -2,
+       0.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       -2,
+       1.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       -2,
+       2.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       -2,
+       3.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       -1,
+       0.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 2.8
+     },
+     {
+      "c": [
+       -1,
+       1.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 2.8
+     },
+     {
+      "c": [
+       -1,
+       2.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 2.8
+     },
+     {
+      "c": [
+       -1,
+       3.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       0,
+       0.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 2.8
+     },
+     {
+      "c": [
+       0,
+       1.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 2.8
+     },
+     {
+      "c": [
+       0,
+       2.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 2.8
+     },
+     {
+      "c": [
+       0,
+       3.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       1,
+       0.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 2.8
+     },
+     {
+      "c": [
+       1,
+       1.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 2.8
+     },
+     {
+      "c": [
+       1,
+       2.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 2.8
+     },
+     {
+      "c": [
+       1,
+       3.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       2,
+       0.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       2,
+       1.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       2,
+       2.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       2,
+       3.5,
+       2.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       -2,
+       0.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       -2,
+       1.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       -2,
+       2.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       -2,
+       3.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       -1,
+       0.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 4.199999999999999
+     },
+     {
+      "c": [
+       -1,
+       1.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 4.199999999999999
+     },
+     {
+      "c": [
+       -1,
+       2.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 4.199999999999999
+     },
+     {
+      "c": [
+       -1,
+       3.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       0,
+       0.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 4.199999999999999
+     },
+     {
+      "c": [
+       0,
+       1.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 4.199999999999999
+     },
+     {
+      "c": [
+       0,
+       2.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 4.199999999999999
+     },
+     {
+      "c": [
+       0,
+       3.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       1,
+       0.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 4.199999999999999
+     },
+     {
+      "c": [
+       1,
+       1.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ],
+      "gone": 4.199999999999999
+     },
+     {
+      "c": [
+       1,
+       2.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ],
+      "gone": 4.199999999999999
+     },
+     {
+      "c": [
+       1,
+       3.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       2,
+       0.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       2,
+       1.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     },
+     {
+      "c": [
+       2,
+       2.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.43,
+       0.44,
+       0.46
+      ]
+     },
+     {
+      "c": [
+       2,
+       3.5,
+       3.7
+      ],
+      "e": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "shade": [
+       0.47,
+       0.48,
+       0.5
+      ]
+     }
+    ],
+    "hits": [
+     {
+      "t": 1.4,
+      "point": [
+       0,
+       1.5,
+       1.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_face"
+     },
+     {
+      "t": 1.4,
+      "point": [
+       0,
+       1.5,
+       1.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       -1,
+       0.5,
+       1.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       -1,
+       1.5,
+       1.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       -1,
+       2.5,
+       1.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       0,
+       0.5,
+       1.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       0,
+       2.5,
+       1.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       1,
+       0.5,
+       1.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       1,
+       1.5,
+       1.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 1.45,
+      "point": [
+       1,
+       2.5,
+       1.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.8,
+      "point": [
+       0,
+       1.5,
+       2.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_face"
+     },
+     {
+      "t": 2.8,
+      "point": [
+       0,
+       1.5,
+       2.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.85,
+      "point": [
+       -1,
+       0.5,
+       2.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.85,
+      "point": [
+       -1,
+       1.5,
+       2.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.85,
+      "point": [
+       -1,
+       2.5,
+       2.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.85,
+      "point": [
+       0,
+       0.5,
+       2.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.85,
+      "point": [
+       0,
+       2.5,
+       2.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.85,
+      "point": [
+       1,
+       0.5,
+       2.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.85,
+      "point": [
+       1,
+       1.5,
+       2.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 2.85,
+      "point": [
+       1,
+       2.5,
+       2.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 4.199999999999999,
+      "point": [
+       0,
+       1.5,
+       3.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_face"
+     },
+     {
+      "t": 4.2,
+      "point": [
+       0,
+       1.5,
+       3.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 4.25,
+      "point": [
+       -1,
+       0.5,
+       3.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 4.25,
+      "point": [
+       -1,
+       1.5,
+       3.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 4.25,
+      "point": [
+       -1,
+       2.5,
+       3.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 4.25,
+      "point": [
+       0,
+       0.5,
+       3.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 4.25,
+      "point": [
+       0,
+       2.5,
+       3.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 4.25,
+      "point": [
+       1,
+       0.5,
+       3.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 4.25,
+      "point": [
+       1,
+       1.5,
+       3.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     },
+     {
+      "t": 4.25,
+      "point": [
+       1,
+       2.5,
+       3.2
+      ],
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "incoming": [
+       0,
+       -1,
+       0
+      ],
+      "system": "mine_block"
+     }
+    ],
+    "camera": {
+     "target": [
+      0.3,
+      1.35,
+      0.9
+     ],
+     "dist": 4.3,
+     "yaw": -50,
+     "pitch": 15
+    }
+   }
+  }
+ }
+}
