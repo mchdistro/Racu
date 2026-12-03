@@ -135,19 +135,6 @@
           }
         },
         {
-          "id": "dev.portablevfx:portablevfx:4.0.0-skills-26.3@jar",
-          "name": "PortableVFX Runtime",
-          "type": "FabricMod",
-          "artifact": {
-            "size": 448727,
-            "url": "https://github.com/mchdistro/Racu/raw/main/servers/Racu-26.3/fabricmods/optionalon/portable-vfx-client-4.0.0-full-26.3.jar",
-            "MD5": "880f59822fadabff96a8ee511222d6b2"
-          },
-          "required": {
-            "value": false
-          }
-        },
-        {
           "id": "bloom.properties",
           "name": "bloom.properties",
           "type": "File",
